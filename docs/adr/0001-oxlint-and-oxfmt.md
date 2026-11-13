@@ -103,7 +103,7 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **Dependencies use open version ranges (`^`), dev dependencies exact versions.**
   Projects get fixes, oxlint's included, without waiting for a release of this package.
   Exact dev dependencies keep builds and tests of this package reproducible, locally and in CI.
-  oxfmt is still on 0.x, where `^0.74.0` allows only 0.74 patch releases,
+  oxfmt is still on 0.x, where `^0.78.0` allows only 0.78 patch releases,
   so formatting changes reach projects only through releases of this package.
 
 ## Consequences
@@ -111,7 +111,7 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **Linting is about 4 times faster:** 23.7 s instead of 104.5 s on the same monorepo.
   Most of the remaining time goes to the ESLint plugins: `stylistic/indent` takes 7.9 s,
   the `naming-convention` wrapper 4.9 s.
-- **New oxlint releases can bring new errors.** The range `^1.89.0` lets new minor releases reach projects
+- **New oxlint releases can bring new errors.** The range `^1.93.0` lets new minor releases reach projects
   without a release of this package. A rule oxlint adds to its `correctness` category then reports errors there
   after their next dependency update. We accept this in exchange for getting fixes sooner.
 - **TypeScript stays below 6.1 for now.** typescript-eslint, which the `naming-convention` wrapper and perfectionist
