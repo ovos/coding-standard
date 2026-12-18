@@ -59,7 +59,8 @@ Three oxlint rules of thumb for your own additions:
   must list the plugin too, as the first two overrides above do.
   Without it the rule is dropped without a message.
   Keep such an override to the files the shared config enables the plugin for,
-  like the test files for jest and vitest: listing the plugin also runs its other rules on every file the override matches.
+  like the test files for jest and vitest.
+  Listing the plugin also runs its other rules on every file the override matches.
 - `files` takes braces and character classes, like `**/*.{js,jsx,ts,tsx}` or `**/*.[jt]s`, but no extglobs.
   An override with `**/*.?(m|c)[jt]s?(x)`, common in ESLint configs, matches nothing and says nothing.
 
