@@ -103,7 +103,7 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **Dependencies use open version ranges (`^`), dev dependencies exact versions.**
   Projects get fixes, oxlint's included, without waiting for a release of this package.
   Exact dev dependencies keep builds and tests of this package reproducible, locally and in CI.
-  oxfmt is still on 0.x, where `^0.78.0` allows only 0.78 patch releases,
+  oxfmt is still on 0.x, where `^0.83.0` allows only 0.83 patch releases,
   so formatting changes reach projects only through releases of this package.
 
 ## Consequences
@@ -111,7 +111,7 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **Linting is about 4 times faster:** 23.7 s instead of 104.5 s on the same monorepo.
   Most of the remaining time goes to the ESLint plugins: `stylistic/indent` takes 7.9 s,
   the `naming-convention` wrapper 4.9 s.
-- **New oxlint releases can bring new errors.** The range `^1.93.0` lets new minor releases reach projects
+- **New oxlint releases can bring new errors.** The range `^1.98.0` lets new minor releases reach projects
   without a release of this package. A rule oxlint adds to its `correctness` category then reports errors there
   after their next dependency update. We accept this in exchange for getting fixes sooner.
 - **TypeScript stays below 6.1 for now.** typescript-eslint, which the `naming-convention` wrapper and perfectionist
@@ -136,6 +136,9 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **In a monorepo, each package keeps its own `oxlint.config.ts`.**
   Nothing else is needed per package.
 - **Node `>=22.18.0`.** oxlint refuses `oxlint.config.ts` on older versions.
+- **Every run prints two deprecation notices** from `@stylistic` v6,
+  for `array-bracket-spacing` and `object-curly-spacing`.
+  They keep checking what they checked in v3, and their replacement doesn't work with oxfmt yet, see Later.
 
 ## Later
 
@@ -146,8 +149,9 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
   ([oxc #23456](https://github.com/oxc-project/oxc/issues/23456)), if formatting ever becomes the check.
 - **Drop `eslint` as a dependency**, once the wrapper, perfectionist and eslint-plugin-mocha are replaced.
   The README describes what that would take.
-- **Move to `@stylistic` v6.** Its new `list-style` rule reports about 1,800 findings in three of our packages,
-  so it waits for a minor release of its own.
+- **Replace `array-bracket-spacing` and `object-curly-spacing` with `list-style`**, once it accepts what oxfmt prints.
+  `list-style` also wants one line-break style per list, which reports 3,736 findings on our largest project,
+  and it rejects oxfmt's output for long arrays of numbers.
 
 ## More detail
 
