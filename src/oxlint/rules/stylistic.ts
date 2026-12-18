@@ -6,11 +6,12 @@ type Indent = number | 'tab';
 // on-demand oxfmt or prettier output (`function* f`) never violates lint; jsx-self-closing-comp and
 // jsx-curly-brace-presence moved to oxlint's native react rules (see react.ts).
 //
-// array-bracket-spacing and object-curly-spacing are deprecated since stylistic v6, which prints a notice for each
+// stylistic is pinned to v5. v6 deprecates array-bracket-spacing and object-curly-spacing and prints a notice for each
 // on every run. Their replacement `list-style` can't check spacing alone: it also wants one line-break style per list,
 // all items on one line or each on its own. That reports 3,736 findings on 6,900 files of our largest project,
 // and it rejects oxfmt's output for long arrays of numbers, where oxfmt puts several items on a line.
-// So the two deprecated rules stay until `list-style` accepts what oxfmt prints, or a stylistic release removes them.
+// Upgrade once `list-style` can check spacing alone: https://github.com/eslint-stylistic/eslint-stylistic/issues/1354.
+// v6's `indent` reports 13 more findings on that project, all auto-fixable
 export function stylisticRules(indent: Indent): Rules {
   return {
     'stylistic/array-bracket-spacing': ['error', 'never'],

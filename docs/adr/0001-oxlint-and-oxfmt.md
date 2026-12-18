@@ -136,9 +136,6 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **In a monorepo, each package keeps its own `oxlint.config.ts`.**
   Nothing else is needed per package.
 - **Node `>=22.18.0`.** oxlint refuses `oxlint.config.ts` on older versions.
-- **Every run prints two deprecation notices** from `@stylistic` v6,
-  for `array-bracket-spacing` and `object-curly-spacing`.
-  They keep checking what they checked in v3, and their replacement doesn't work with oxfmt yet, see Later.
 
 ## Later
 
@@ -149,9 +146,11 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
   ([oxc #23456](https://github.com/oxc-project/oxc/issues/23456)), if formatting ever becomes the check.
 - **Drop `eslint` as a dependency**, once the wrapper, perfectionist and eslint-plugin-mocha are replaced.
   The README describes what that would take.
-- **Replace `array-bracket-spacing` and `object-curly-spacing` with `list-style`**, once it accepts what oxfmt prints.
-  `list-style` also wants one line-break style per list, which reports 3,736 findings on our largest project,
-  and it rejects oxfmt's output for long arrays of numbers.
+- **Move to `@stylistic` v6** once its `list-style` can check spacing alone
+  ([eslint-stylistic #1354](https://github.com/eslint-stylistic/eslint-stylistic/issues/1354)).
+  v6 deprecates `array-bracket-spacing` and `object-curly-spacing` for `list-style`,
+  which also wants one line-break style per list.
+  That reports 3,736 findings on our largest project, and it rejects oxfmt's output for long arrays of numbers.
 
 ## More detail
 
