@@ -45,7 +45,7 @@ export default defineConfig({
 `oxlint(options)` returns a plain config object. Use it through `extends`.
 Everything file-scoped (environments, globals, per-language rules) is inside `overrides`, so nothing is lost on the way.
 
-Two oxlint rules of thumb for your own additions:
+Three oxlint rules of thumb for your own additions:
 
 - The shared config sets its rules inside overrides (all files, ts files, jsx files, test files),
   and oxlint applies overrides after top-level `rules`.
@@ -58,6 +58,10 @@ Two oxlint rules of thumb for your own additions:
   So an override of yours that changes a `react/*`, `react-hooks/*`, `jest/*` or `vitest/*` rule
   must list the plugin too, as the first two overrides above do.
   Without it the rule is dropped without a message.
+  Keep such an override to the files the shared config enables the plugin for,
+  like the test files for jest and vitest: listing the plugin also runs its other rules on every file the override matches.
+- `files` takes braces and character classes, like `**/*.{js,jsx,ts,tsx}` or `**/*.[jt]s`, but no extglobs.
+  An override with `**/*.?(m|c)[jt]s?(x)`, common in ESLint configs, matches nothing and says nothing.
 
 | Option | Type | Default | Effect |
 |---|---|---|---|
