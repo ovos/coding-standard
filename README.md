@@ -17,6 +17,10 @@ yarn add --dev @ovos-media/coding-standard
 | `oxlint`, `oxfmt`, `oxlint-tsgolint` | installed by this package | regular dependencies, one install gets the runners and the type-aware engine |
 | tsconfig files | valid under TypeScript 6/7 semantics | tsgolint refuses `baseUrl` and `moduleResolution: node10`, see below |
 
+pnpm links only a project's own dependencies into `node_modules/.bin`, so with its default layout `oxlint` and `oxfmt`
+would be missing. Set `nodeLinker: hoisted` in `pnpm-workspace.yaml`,
+or list `oxlint`, `oxfmt` and `oxlint-tsgolint` under `publicHoistPattern` there.
+
 ## `oxlint.config.ts`
 
 ```ts
