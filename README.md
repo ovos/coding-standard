@@ -84,8 +84,8 @@ Three oxlint rules of thumb for your own additions:
 
 Every rule is an error. Warnings are not used.
 
-In a package without `"type": "module"`, Node prints a `MODULE_TYPELESS_PACKAGE_JSON` warning per config file.
-It's harmless, and `NODE_OPTIONS=--disable-warning=MODULE_TYPELESS_PACKAGE_JSON` silences it.
+In a package without `"type": "module"`, name the configs `oxlint.config.mts` and `oxfmt.config.mts`.
+Both tools read them the same way, and Node no longer warns that it has to guess the module type of each config file.
 
 ### Type-aware rules
 
