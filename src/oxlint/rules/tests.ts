@@ -1,4 +1,8 @@
-import type { Rules } from './core.js';
+import { type ConsoleUsage, type Rules, consoleRule } from './core.js';
+
+// v3's test blocks set no-console to 'error' alone, and ESLint kept the options of the base config.
+// oxlint replaces a rule's options in an override, so test files get the base config's no-console here
+const testConsoleRule = (consoleUsage: ConsoleUsage) => consoleRule(consoleUsage) ?? 'error';
 
 // custom helpers running tests conditionally, plus hooks, where standalone expects are fine
 const additionalTestBlockFunctions = [
@@ -13,7 +17,7 @@ const additionalTestBlockFunctions = [
 ];
 
 // oxlint's jest plugin, recommended set listed explicitly, with the v3 tweaks
-export function jestRules(): Rules {
+export function jestRules(consoleUsage: ConsoleUsage): Rules {
   return {
     'jest/no-commented-out-tests': 'error',
     'jest/no-deprecated-functions': 'error',
@@ -39,7 +43,7 @@ export function jestRules(): Rules {
     'jest/no-standalone-expect': ['error', { additionalTestBlockFunctions }],
     // allow titles to be parameterized, using variables or ternaries
     'jest/valid-title': ['error', { ignoreTypeOfDescribeName: true, ignoreTypeOfTestName: true }],
-    'no-console': 'error',
+    'no-console': testConsoleRule(consoleUsage),
   };
 }
 
@@ -47,7 +51,7 @@ export function jestRules(): Rules {
 // @vitest/eslint-plugin (https://github.com/vitest-dev/eslint-plugin-vitest) recommended as of 1.6.27, which is
 // what v3's `^1.1.25` range installs today, all at error, plus the v3 overrides. unlike the jest set, v3 relaxed
 // nothing here: the expect rules stay on
-export function vitestRules(): Rules {
+export function vitestRules(consoleUsage: ConsoleUsage): Rules {
   return {
     'vitest/expect-expect': 'error',
     'vitest/no-commented-out-tests': 'error',
@@ -77,7 +81,7 @@ export function vitestRules(): Rules {
     'vitest/require-mock-type-parameters': 'off',
     'vitest/require-to-throw-message': 'off',
     'vitest/warn-todo': 'off',
-    'no-console': 'error',
+    'no-console': testConsoleRule(consoleUsage),
   };
 }
 

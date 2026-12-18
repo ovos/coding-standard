@@ -103,6 +103,19 @@ test('vitest keeps the recommended expect rules v3 enforced; jest keeps the v3 r
   lacks(jest, 'spec/standalone.spec.ts:jest/expect-expect');
 });
 
+// v3's test blocks set no-console to 'error' alone, and ESLint kept the options of the base config
+test('test files keep the console option of the base config, as in v3', () => {
+  for (const framework of ['jest', 'vitest'] as const) {
+    const banLog = runOxlint('tests', {
+      options: { [framework]: true, testsDir: 'spec', console: 'ban-log' },
+    });
+    lacks(banLog, 'spec/consoleAllowed.spec.ts:no-console');
+    has(banLog, 'spec/consoleLog.spec.ts:no-console');
+    const allow = runOxlint('tests', { options: { [framework]: true, testsDir: 'spec' } });
+    has(allow, 'spec/consoleAllowed.spec.ts:no-console');
+  }
+});
+
 test('consumer additions through extends: env and globals, categories, overrides and ignores', () => {
   const options = { react: true, jest: true, testsDir: 'spec' } as const;
   const base = runOxlint('consumer', { options, consumer: { rules: { 'no-undef': 'error' } } });

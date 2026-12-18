@@ -21,8 +21,8 @@ test('no rule is configured at warn', () => {
     reactCompilerRules(true),
     typeAwareOff,
     typeAwareRules(true, true),
-    jestRules(),
-    vitestRules(),
+    jestRules('ban-log'),
+    vitestRules('ban-log'),
     mochaRules(),
     playwrightRules(),
   ];

@@ -37,7 +37,15 @@ export const correctnessExtras = {
 
 // rules for every file. oxlint's `correctness` category (set to error by the config) covers most of
 // eslint:recommended and typescript-eslint recommended; the ones it does not enable by default are listed here.
+// no-console as the console option sets it, nothing for 'allow'
+export function consoleRule(consoleUsage: ConsoleUsage): Rules['no-console'] {
+  if (consoleUsage === 'ban') return 'error';
+  if (consoleUsage === 'ban-log') return ['error', { allow: ['error', 'warn', 'info'] }];
+  return undefined;
+}
+
 export function coreRules(consoleUsage: ConsoleUsage): Rules {
+  const noConsole = consoleRule(consoleUsage);
   return {
     // eslint:recommended (eslint 9) rules oxlint has but does not enable by default. eslint 10 added
     // preserve-caught-error and no-useless-assignment to recommended; they are not part of this standard yet
@@ -76,10 +84,7 @@ export function coreRules(consoleUsage: ConsoleUsage): Rules {
     'prefer-const': 'error',
     'prefer-rest-params': 'error',
     'prefer-spread': 'error',
-    ...(consoleUsage === 'ban' && { 'no-console': 'error' }),
-    ...(consoleUsage === 'ban-log' && {
-      'no-console': ['error', { allow: ['error', 'warn', 'info'] }],
-    }),
+    ...(noConsole && { 'no-console': noConsole }),
   };
 }
 

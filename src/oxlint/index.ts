@@ -114,7 +114,7 @@ export function oxlint(options: OxlintOptions = {}): OxlintConfig {
       env: { jest: true },
       globals: { DB: 'readonly', GQL: 'readonly', Setup: 'readonly', app: 'readonly' },
       plugins: ['jest'],
-      rules: jestRules(),
+      rules: jestRules(o.console),
     });
   }
 
@@ -123,7 +123,7 @@ export function oxlint(options: OxlintOptions = {}): OxlintConfig {
       files: testGlobs(o.testsDir),
       env: { vitest: true },
       plugins: ['vitest'],
-      rules: vitestRules(),
+      rules: vitestRules(o.console),
     });
   }
 
