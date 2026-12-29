@@ -103,8 +103,10 @@ oxfmt, from the same project, formats JS and TS exactly like Prettier 3.
 - **Dependencies use open version ranges (`^`), dev dependencies exact versions.**
   Projects get fixes, oxlint's included, without waiting for a release of this package.
   Exact dev dependencies keep builds and tests of this package reproducible, locally and in CI.
-  oxfmt is still on 0.x, where `^0.83.0` allows only 0.83 patch releases,
-  so formatting changes reach projects only through releases of this package.
+  oxfmt is still on 0.x, where `^0.85.0` would allow only 0.85 patch releases,
+  and it releases a new minor almost weekly. So its range is `>=0.85.0 <1`.
+  A new version can format some code differently after a dependency update.
+  That alone fails no lint, because the `stylistic/*` rules enforce the formatting and oxfmt runs on demand.
 
 ## Consequences
 
